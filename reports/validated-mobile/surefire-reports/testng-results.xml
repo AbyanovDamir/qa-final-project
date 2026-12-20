@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-15T09:56:22 MSK" name="Wikipedia Android" finished-at="2026-12-15T10:00:29 MSK" duration-ms="247076">
+    <groups>
+    </groups>
+    <test started-at="2026-12-15T09:56:22 MSK" name="Mobile UI" finished-at="2026-12-15T10:00:29 MSK" duration-ms="247076">
+      <class name="qa.mobile.tests.WikipediaTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450]" started-at="2026-12-15T09:56:22 MSK" name="setUp" finished-at="2026-12-15T09:57:18 MSK" duration-ms="56445" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="mainScreenDisplaysSearch()[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450]" started-at="2026-12-15T09:57:18 MSK" name="mainScreenDisplaysSearch" description="Главный экран Wikipedia показывает доступную строку поиска" finished-at="2026-12-15T09:57:19 MSK" duration-ms="675" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- mainScreenDisplaysSearch -->
+        <test-method is-config="true" signature="captureAndQuit(org.testng.ITestResult)[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450]" started-at="2026-12-15T09:57:19 MSK" name="captureAndQuit" finished-at="2026-12-15T09:57:23 MSK" duration-ms="4158" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=mainScreenDisplaysSearch status=SUCCESS method=WikipediaTest.mainScreenDisplaysSearch()[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- captureAndQuit -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450]" started-at="2026-12-15T09:57:23 MSK" name="setUp" finished-at="2026-12-15T09:57:58 MSK" duration-ms="35485" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="searchReturnsMatchingArticle(java.lang.String,java.lang.String)[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450]" started-at="2026-12-15T09:57:58 MSK" name="searchReturnsMatchingArticle" description="Поиск возвращает статью с ожидаемым названием" data-provider="queries" finished-at="2026-12-15T09:58:13 MSK" duration-ms="14519" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Appium]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Appium]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- searchReturnsMatchingArticle -->
+        <test-method is-config="true" signature="captureAndQuit(org.testng.ITestResult)[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450]" started-at="2026-12-15T09:58:13 MSK" name="captureAndQuit" finished-at="2026-12-15T09:58:17 MSK" duration-ms="3902" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=searchReturnsMatchingArticle status=SUCCESS method=WikipediaTest.searchReturnsMatchingArticle(java.lang.String,java.lang.String)[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- captureAndQuit -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450]" started-at="2026-12-15T09:58:17 MSK" name="setUp" finished-at="2026-12-15T09:58:50 MSK" duration-ms="32982" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="searchReturnsMatchingArticle(java.lang.String,java.lang.String)[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450]" started-at="2026-12-15T09:58:50 MSK" name="searchReturnsMatchingArticle" description="Поиск возвращает статью с ожидаемым названием" data-provider="queries" finished-at="2026-12-15T09:59:05 MSK" duration-ms="14726" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Selenium]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Selenium]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- searchReturnsMatchingArticle -->
+        <test-method is-config="true" signature="captureAndQuit(org.testng.ITestResult)[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450]" started-at="2026-12-15T09:59:05 MSK" name="captureAndQuit" finished-at="2026-12-15T09:59:09 MSK" duration-ms="4675" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=searchReturnsMatchingArticle status=SUCCESS method=WikipediaTest.searchReturnsMatchingArticle(java.lang.String,java.lang.String)[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- captureAndQuit -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450]" started-at="2026-12-15T09:59:09 MSK" name="setUp" finished-at="2026-12-15T09:59:42 MSK" duration-ms="33020" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="selectedArticleHasCorrectHeading()[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450]" started-at="2026-12-15T09:59:42 MSK" name="selectedArticleHasCorrectHeading" description="Открытие результата показывает заголовок и содержимое статьи" finished-at="2026-12-15T10:00:24 MSK" duration-ms="41882" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- selectedArticleHasCorrectHeading -->
+        <test-method is-config="true" signature="captureAndQuit(org.testng.ITestResult)[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450]" started-at="2026-12-15T10:00:24 MSK" name="captureAndQuit" finished-at="2026-12-15T10:00:29 MSK" duration-ms="4519" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=selectedArticleHasCorrectHeading status=SUCCESS method=WikipediaTest.selectedArticleHasCorrectHeading()[pri:0, instance:qa.mobile.tests.WikipediaTest@409bf450] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- captureAndQuit -->
+      </class> <!-- qa.mobile.tests.WikipediaTest -->
+    </test> <!-- Mobile UI -->
+  </suite> <!-- Wikipedia Android -->
+</testng-results>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="6" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-15T07:05:08 UTC" name="Books to Scrape" finished-at="2026-12-15T07:05:56 UTC" duration-ms="48006">
+    <groups>
+    </groups>
+    <test started-at="2026-12-15T07:05:08 UTC" name="Web UI" finished-at="2026-12-15T07:05:56 UTC" duration-ms="48006">
+      <class name="qa.web.tests.CatalogTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:08 UTC" name="setUp" finished-at="2026-12-15T07:05:16 UTC" duration-ms="8057" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="bookDetailsMatchSelectedBook()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:16 UTC" name="bookDetailsMatchSelectedBook" description="Открытие карточки сохраняет выбранное название" finished-at="2026-12-15T07:05:21 UTC" duration-ms="4402" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- bookDetailsMatchSelectedBook -->
+        <test-method is-config="true" signature="captureAndQuit(org.testng.ITestResult)[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:21 UTC" name="captureAndQuit" finished-at="2026-12-15T07:05:22 UTC" duration-ms="697" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=bookDetailsMatchSelectedBook status=SUCCESS method=CatalogTest.bookDetailsMatchSelectedBook()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- captureAndQuit -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:22 UTC" name="setUp" finished-at="2026-12-15T07:05:23 UTC" duration-ms="1472" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="breadcrumbReturnsToCategory()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:23 UTC" name="breadcrumbReturnsToCategory" description="Навигационная цепочка возвращает в категорию" finished-at="2026-12-15T07:05:34 UTC" duration-ms="10948" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- breadcrumbReturnsToCategory -->
+        <test-method is-config="true" signature="captureAndQuit(org.testng.ITestResult)[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:34 UTC" name="captureAndQuit" finished-at="2026-12-15T07:05:34 UTC" duration-ms="471" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=breadcrumbReturnsToCategory status=SUCCESS method=CatalogTest.breadcrumbReturnsToCategory()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- captureAndQuit -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:34 UTC" name="setUp" finished-at="2026-12-15T07:05:36 UTC" duration-ms="1480" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="catalogDisplaysBooksAndPrices()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:36 UTC" name="catalogDisplaysBooksAndPrices" description="Каталог содержит 20 карточек и корректные цены" finished-at="2026-12-15T07:05:39 UTC" duration-ms="2692" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- catalogDisplaysBooksAndPrices -->
+        <test-method is-config="true" signature="captureAndQuit(org.testng.ITestResult)[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:39 UTC" name="captureAndQuit" finished-at="2026-12-15T07:05:39 UTC" duration-ms="345" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=catalogDisplaysBooksAndPrices status=SUCCESS method=CatalogTest.catalogDisplaysBooksAndPrices()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- captureAndQuit -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:39 UTC" name="setUp" finished-at="2026-12-15T07:05:41 UTC" duration-ms="1939" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="categoryNavigationFiltersBooks(java.lang.String,int,int)[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:41 UTC" name="categoryNavigationFiltersBooks" description="Фильтрация каталога по категории" data-provider="categories" finished-at="2026-12-15T07:05:44 UTC" duration-ms="2992" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Travel]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[2]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[11]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- categoryNavigationFiltersBooks -->
+        <test-method is-config="true" signature="captureAndQuit(org.testng.ITestResult)[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:44 UTC" name="captureAndQuit" finished-at="2026-12-15T07:05:44 UTC" duration-ms="339" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=categoryNavigationFiltersBooks status=SUCCESS method=CatalogTest.categoryNavigationFiltersBooks(java.lang.String,int,int)[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- captureAndQuit -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:44 UTC" name="setUp" finished-at="2026-12-15T07:05:45 UTC" duration-ms="1251" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="categoryNavigationFiltersBooks(java.lang.String,int,int)[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:45 UTC" name="categoryNavigationFiltersBooks" description="Фильтрация каталога по категории" data-provider="categories" finished-at="2026-12-15T07:05:48 UTC" duration-ms="2822" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Poetry]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[23]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[19]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- categoryNavigationFiltersBooks -->
+        <test-method is-config="true" signature="captureAndQuit(org.testng.ITestResult)[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:48 UTC" name="captureAndQuit" finished-at="2026-12-15T07:05:50 UTC" duration-ms="1254" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=categoryNavigationFiltersBooks status=SUCCESS method=CatalogTest.categoryNavigationFiltersBooks(java.lang.String,int,int)[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- captureAndQuit -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:50 UTC" name="setUp" finished-at="2026-12-15T07:05:51 UTC" duration-ms="1578" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="paginationLoadsNextBooks()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:51 UTC" name="paginationLoadsNextBooks" description="Переход на следующую страницу меняет набор книг" finished-at="2026-12-15T07:05:56 UTC" duration-ms="4733" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- paginationLoadsNextBooks -->
+        <test-method is-config="true" signature="captureAndQuit(org.testng.ITestResult)[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af]" started-at="2026-12-15T07:05:56 UTC" name="captureAndQuit" finished-at="2026-12-15T07:05:56 UTC" duration-ms="328" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=paginationLoadsNextBooks status=SUCCESS method=CatalogTest.paginationLoadsNextBooks()[pri:0, instance:qa.web.tests.CatalogTest@1ea9f6af] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- captureAndQuit -->
+      </class> <!-- qa.web.tests.CatalogTest -->
+    </test> <!-- Web UI -->
+  </suite> <!-- Books to Scrape -->
+</testng-results>

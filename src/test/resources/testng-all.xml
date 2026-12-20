@@ -1,0 +1,5 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="QA Final Project" verbose="1" parallel="none">
+  <test name="Web UI"><classes><class name="qa.web.tests.CatalogTest"/></classes></test>
+  <test name="Mobile UI"><classes><class name="qa.mobile.tests.WikipediaTest"/></classes></test>
+</suite>

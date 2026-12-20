@@ -1,0 +1,4 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Books to Scrape" verbose="1" parallel="none">
+  <test name="Web UI"><classes><class name="qa.web.tests.CatalogTest"/></classes></test>
+</suite>
