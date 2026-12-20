@@ -5,3 +5,6 @@ target/
 .env
 *.apk
 node_modules/
+
+downloads/
+run-results/
