@@ -1,0 +1,39 @@
+2026-12-20T19:24:43+00:00
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+6.8.0-139-generic
+kvm-clock
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)
+[1mApache Maven 3.8.7[m
+Maven home: /usr/share/maven
+Java version: 17.0.21.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-17-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.8.0-139-generic", arch: "amd64", family: "unix"
+159.0.8154.112
+ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434})
+v24.24.0
+2.19.0
+- Listing installed drivers
+✔ Listing installed drivers
+- [33muiautomator2[39m@[33m4.2.9[39m [32m[installed (npm)][39m
+Android Debug Bridge version 1.0.41
+Version 34.0.4-debian
+Installed as /usr/lib/android-sdk/platform-tools/adb
+Running on Linux 6.8.0-139-generic (x86_64)
+13
+33
+    versionName=2.7.50538-r-2025-06-24
+redroid/redroid@sha256:5a42a569ee1d7c71796c0385e906cbaa4c3e0a162a56d9f26b29bdb1befac13b running qa-final-project

@@ -1,0 +1,5 @@
+export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}"
+export ANDROID_HOME="${ANDROID_HOME:-/usr/lib/android-sdk}"
+export NPM_CONFIG_PREFIX="$HOME/.local/share/qa-final-tools/npm"
+export APPIUM_HOME="$HOME/.local/share/qa-final-tools/appium-home"
+export PATH="$JAVA_HOME/bin:$HOME/.local/share/qa-final-tools/node-v24.24.0-linux-x64/bin:$NPM_CONFIG_PREFIX/bin:$ANDROID_HOME/platform-tools:$PATH"
