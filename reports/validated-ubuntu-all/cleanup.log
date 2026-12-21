@@ -1,0 +1,18 @@
+qa-final-android
+disconnected 127.0.0.1:5555
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< ru.qa.portfolio:qa-final-project >------------------
+[INFO] Building qa-final-project 1.0.0
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:2.5:clean (default-clean) @ qa-final-project ---
+[INFO] Deleting /home/qa/qa-final-project/target
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.587 s
+[INFO] Finished at: 2026-12-20T19:25:05Z
+[INFO] ------------------------------------------------------------------------
+curl: (7) Failed to connect to 127.0.0.1 port 4723 after 0 ms: Couldn't connect to server
+CLEANUP_VERIFIED

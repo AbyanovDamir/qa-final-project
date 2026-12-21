@@ -1,58 +1,38 @@
-# QA Final Project — запуск и тестирование в Ubuntu-ВМ
+# QA Final Project — воспроизведение в Ubuntu-ВМ
 
-Проект UI-автотестов на Java: Selenium + TestNG для [Books to Scrape](https://books.toscrape.com/), Appium + TestNG для Android-приложения Wikipedia. Репозиторий: [AbyanovDamir/qa-final-project](https://github.com/AbyanovDamir/qa-final-project).
+Проект UI-автотестов на Java: Selenium + TestNG для публичного каталога [Books to Scrape](https://books.toscrape.com/) и Appium + TestNG для официального приложения Wikipedia.
 
-Все команды ниже выполняются **внутри одной Ubuntu-ВМ**, в Bash, от обычного пользователя с правом sudo. В Ubuntu запускаются Maven, Chrome, Android Emulator и Appium. Для эмулятора и Appium используются отдельные терминалы или SSH-сеансы в эту же ВМ.
+**Весь стенд работает внутри Ubuntu:** Maven, Chrome, Appium, ADB и виртуальное Android-устройство. Android запускается в контейнере [redroid](https://github.com/remote-android/redroid-doc), предназначенном в том числе для автоматизированного тестирования. Это контейнерная Android-среда с настоящим Android Framework и установленным APK Wikipedia. Она отличается от Android Emulator AVD: для данного варианта не требуется вложенный KVM, но нужен модуль ядра Binder.
 
-## Условия полного запуска внутри ВМ
+Репозиторий: [AbyanovDamir/qa-final-project](https://github.com/AbyanovDamir/qa-final-project). Фактически проверенные версии окружения, результаты и ограничения приведены в [VALIDATION.md](VALIDATION.md).
 
-Инструкция рассчитана на Ubuntu 24.04 LTS x86_64. Для совместной работы Maven и Android ориентируйтесь на 6–8 ГБ RAM, 4 vCPU и не менее 30 ГБ свободного места. Это рекомендуемые ресурсы; их доступность зависит от компьютера-хоста.
+## Окружение и стек
 
-Для Android-эмулятора Ubuntu должна получать аппаратную виртуализацию от внешнего гипервизора — nested virtualization. В гостевой системе требуется рабочий `/dev/kvm`. [Требования Android Emulator](https://developer.android.com/studio/run/emulator-acceleration).
+Инструкция рассчитана на **Ubuntu 24.04 LTS x86_64**. Ориентир для ВМ: 4 ГБ RAM, 2 vCPU и не менее 15 ГБ свободного диска. При недостатке ресурсов выделите больше памяти. Команды выполняются в Bash от обычного пользователя с правом sudo; Maven запускается без sudo.
 
-**Статус проверки:** ранее веб-набор прошёл в Ubuntu-ВМ, мобильный набор — на Android-эмуляторе Windows. Полный мобильный прогон внутри Ubuntu пока не подтверждён. Сохранённые отчёты не являются подтверждением запуска Android внутри Ubuntu; подробности — в [VALIDATION.md](VALIDATION.md).
+| Компонент | Версия / назначение |
+|---|---|
+| Java | JDK 17 |
+| Maven | 3.8+ |
+| Selenium | 4.34.0 |
+| TestNG | 7.11.0 |
+| Appium Java Client | 9.5.0 |
+| Appium Server | 2.19.0 |
+| UiAutomator2 Driver | 4.2.9 |
+| Node.js | 24.24.0 |
+| Android | redroid 13, x86_64; образ фиксируется по digest |
+| Wikipedia | 2.7.50538-r-2025-06-24, официальный APK |
 
-### 1. Проверить виртуализацию
+## 1. Клонирование репозитория
 
-```bash
-uname -m
-grep -Ec '(vmx|svm)' /proc/cpuinfo
-ls -l /dev/kvm
-free -h
-df -h /
-```
-
-Ожидается архитектура `x86_64`, ненулевое количество флагов виртуализации и устройство `/dev/kvm`. Если флагов нет, настройте передачу виртуализации в параметрах ВМ на хосте и перезапустите Ubuntu. Для VirtualBox соответствующий параметр называется **Enable Nested VT-x/AMD-V**. Возможность его работы зависит от процессора и гипервизора хоста.
-
-Если `/dev/kvm` отсутствует или недоступен, подготовку полного Android-запуска нужно остановить и исправить виртуализацию. Увеличение таймаутов тестов эту проблему не решает. Веб-тесты можно выполнять отдельно.
-
-### 2. Установить базовые зависимости
+Откройте терминал **внутри Ubuntu-ВМ**. Если Git ещё не установлен:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y git curl unzip xz-utils python3 ca-certificates \
-  openjdk-17-jdk maven qemu-kvm cpu-checker \
-  libgl1 libpulse0 libnss3 libx11-6 libxcb1 libxcomposite1 \
-  libxcursor1 libxi6 libxrandr2 libxtst6 libasound2t64 fonts-liberation
-sudo usermod -aG kvm "$USER"
+sudo apt-get install -y git
 ```
 
-После добавления в группу выйдите из сеанса Ubuntu и войдите заново. В новом сеансе проверьте:
-
-```bash
-id
-kvm-ok
-test -r /dev/kvm && test -w /dev/kvm && echo 'KVM доступен текущему пользователю'
-java -version
-mvn -version
-git --version
-```
-
-Для полного запуска KVM должен быть доступен, а Maven должен использовать Java 17 или выше.
-
-### 3. Клонировать репозиторий
-
-В каталоге, где хотите хранить проект:
+Клонируйте проект:
 
 ```bash
 git clone https://github.com/AbyanovDamir/qa-final-project.git
@@ -60,310 +40,224 @@ cd qa-final-project
 ls
 ```
 
-Далее все команды сборки, тестов, просмотра и очистки результатов выполняются из корня этого клона — рядом с `pom.xml`.
+Все дальнейшие команды выполняйте из этой папки, рядом с `pom.xml`. При работе по SSH второй терминал означает ещё один SSH-сеанс в эту же Ubuntu-ВМ.
 
-### 4. Установить Chrome и ChromeDriver
+## 2. Подготовка Ubuntu
 
 ```bash
-mkdir -p downloads
-curl -fL --retry 3 https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb \
-  -o downloads/google-chrome.deb
-sudo apt-get install -y ./downloads/google-chrome.deb
-google-chrome --version
+bash scripts/setup-ubuntu.sh
 ```
 
-Для воспроизводимой подготовки скачайте совместимый ChromeDriver из официального Chrome for Testing. Команды выбирают драйвер для установленной сборки Chrome:
+Скрипт устанавливает JDK, Maven, Docker, Android platform-tools/build-tools, Chrome и совместимый ChromeDriver; загружает Node.js, Appium, UiAutomator2 и образ Android; скачивает APK Wikipedia и проверяет его SHA-256. Первая подготовка требует интернета и времени на загрузку образа Android размером в сотни мегабайт.
+
+Node.js и Appium устанавливаются в пользовательский каталог `~/.local/share/qa-final-tools`. Нужные переменные задаются файлом `scripts/ubuntu-env.sh`, который автоматически загружают остальные скрипты проекта.
+
+Проверьте окружение:
 
 ```bash
-curl -fL --retry 3 \
-  https://googlechromelabs.github.io/chrome-for-testing/known-good-versions-with-downloads.json \
-  -o downloads/chrome-versions.json
-
-chrome_build=$(google-chrome --product-version | cut -d. -f1-3)
-driver_url=$(python3 - "$chrome_build" <<'PY'
-import json, sys
-with open('downloads/chrome-versions.json', encoding='utf-8') as stream:
-    versions = json.load(stream)['versions']
-matches = [v for v in versions if v['version'].startswith(sys.argv[1] + '.')]
-if not matches:
-    raise SystemExit('Для установленной сборки Chrome драйвер не найден')
-for item in matches[-1]['downloads']['chromedriver']:
-    if item['platform'] == 'linux64':
-        print(item['url'])
-        break
-else:
-    raise SystemExit('Нет драйвера linux64')
-PY
-)
-test -n "$driver_url" && \
-curl -fL --retry 3 "$driver_url" -o downloads/chromedriver-linux64.zip
-unzip -o downloads/chromedriver-linux64.zip -d downloads/chromedriver-package
-sudo install -m 755 downloads/chromedriver-package/chromedriver-linux64/chromedriver \
-  /usr/local/bin/chromedriver
-chromedriver --version
-```
-
-При ошибке скачивания или отсутствии подходящего драйвера остановитесь и устраните ошибку до запуска тестов. Не используйте случайную версию драйвера.
-
-### 5. Собрать проект без запуска тестов
-
-```bash
-mvn clean test-compile
-```
-
-Ожидается `BUILD SUCCESS`, тестовые классы появляются в `target/test-classes`. Проект является набором автотестов: отдельный Java-сервер или JAR для запуска приложения не требуется.
-
-### 6. Запустить веб-тесты
-
-```bash
-mvn test -Dwebdriver.chrome.driver=/usr/local/bin/chromedriver
-```
-
-Ожидаемый результат: `Tests run: 6, Failures: 0, Errors: 0, Skipped: 0` и `BUILD SUCCESS`. Chrome работает в headless-режиме, графический рабочий стол Ubuntu не требуется. Не запускайте Maven через sudo.
-
-Дальнейшие шаги нужны для Android. Сначала сохраните веб-отчёт, если хотите оставить его отдельно: последующие прогоны обновят файлы отчётов.
-
-```bash
-mkdir -p run-results/web
-cp -a target/surefire-reports target/evidence run-results/web/
-```
-
-### 7. Подготовить Node.js и Android Command-line Tools
-
-Установите локальную копию проверенной версии Node.js:
-
-```bash
-mkdir -p "$HOME/.local/share/qa-final-tools"
-curl -fL --retry 3 https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz \
-  -o downloads/node-linux-x64.tar.xz
-tar -xJf downloads/node-linux-x64.tar.xz -C "$HOME/.local/share/qa-final-tools"
-```
-
-Скачайте фиксированную версию Android Command-line Tools с официального сервера Google:
-
-```bash
-curl -fL --retry 3 \
-  https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip \
-  -o downloads/android-commandlinetools.zip
-mkdir -p downloads/android-tools "$HOME/Android/Sdk/cmdline-tools"
-unzip -o downloads/android-commandlinetools.zip -d downloads/android-tools
-```
-
-При первой установке SDK выполните:
-
-```bash
-test ! -e "$HOME/Android/Sdk/cmdline-tools/latest" && \
-cp -a downloads/android-tools/cmdline-tools "$HOME/Android/Sdk/cmdline-tools/latest"
-```
-
-Если `latest` уже существует, убедитесь, что внутри есть `bin/sdkmanager`; повторно копировать каталог поверх существующего не требуется.
-
-Создайте файл настроек окружения:
-
-```bash
-mkdir -p "$HOME/.config/qa-final"
-cat > "$HOME/.config/qa-final/env.sh" <<'EOF'
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
-export ANDROID_HOME="$HOME/Android/Sdk"
-export NPM_CONFIG_PREFIX="$HOME/.local/share/qa-final-tools/npm"
-export APPIUM_HOME="$HOME/.local/share/qa-final-tools/appium-home"
-export PATH="$JAVA_HOME/bin:$HOME/.local/share/qa-final-tools/node-v24.24.0-linux-x64/bin:$NPM_CONFIG_PREFIX/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-EOF
-source "$HOME/.config/qa-final/env.sh"
+source scripts/ubuntu-env.sh
+java -version
+mvn -version
 node --version
-npm --version
-sdkmanager --version
+appium --version
+appium driver list --installed
+adb version
+google-chrome --version
+chromedriver --version
+sudo docker version
+modinfo binder_linux | head
 ```
 
-В каждом дополнительном терминале Ubuntu перед командами Android/Appium выполняйте `source "$HOME/.config/qa-final/env.sh"`.
+Если установка завершилась ошибкой, сначала исправьте её. Для Binder скрипт устанавливает пакет `linux-modules-extra` именно для работающего ядра. Не продолжайте запуск Android, если модуль не удалось загрузить. Вариант с AVD потребовал бы другой подготовки и рабочего KVM; эта инструкция описывает redroid.
 
-### 8. Установить компоненты SDK и создать AVD
+## 3. Сборка без запуска тестов
 
 ```bash
-sdkmanager --licenses
+bash scripts/ubuntu.sh build
 ```
 
-Ознакомьтесь с условиями лицензий и подтвердите принимаемые условия. Затем:
+Выполняется `mvn clean test-compile`. Ожидается `BUILD SUCCESS`, классы тестов появляются в `target/test-classes`.
+
+Проект содержит автотесты, поэтому отдельный Java-сервер для тестируемого сайта запускать не нужно: Books to Scrape уже опубликован в интернете.
+
+## 4. Запуск Android и установка Wikipedia
+
+В первом терминале:
 
 ```bash
-sdkmanager 'platform-tools' 'emulator' 'platforms;android-36' \
-  'build-tools;36.0.0' 'system-images;android-36;google_apis_playstore;x86_64'
-avdmanager create avd --name QA_Final \
-  --package 'system-images;android-36;google_apis_playstore;x86_64'
+bash scripts/ubuntu.sh start
 ```
 
-На вопрос о создании собственного hardware profile ответьте `no`. Если AVD с таким именем уже существует, используйте его после проверки образа; не перезаписывайте устройство с нужными данными.
+Скрипт создаёт или запускает контейнер `qa-final-android`, ждёт завершения загрузки Android и устанавливает Wikipedia. Постоянные данные Android находятся в `.runtime/android-data` внутри клона проекта. Контейнер использует привилегированный режим для работы с Binder внутри Ubuntu-ВМ; ADB опубликован только на локальном адресе Ubuntu `127.0.0.1:5555`.
+
+Проверьте устройство:
 
 ```bash
-emulator -list-avds
-emulator -accel-check
-```
-
-В списке должен быть `QA_Final`, а проверка ускорения должна подтвердить доступный KVM. Если ускорение не работает, не переходите к заявлению об успешном полном запуске в ВМ.
-
-### 9. Запустить Android внутри Ubuntu
-
-Во **втором терминале этой же Ubuntu-ВМ**:
-
-```bash
-source "$HOME/.config/qa-final/env.sh"
-emulator -avd QA_Final -port 5560 -no-window -no-audio \
-  -no-snapshot -gpu swiftshader -accel on -memory 2048 -cores 2
-```
-
-Оставьте терминал открытым. В первом терминале проверьте:
-
-```bash
+source scripts/ubuntu-env.sh
 adb devices -l
-adb -s emulator-5560 shell getprop sys.boot_completed
+adb -s 127.0.0.1:5555 shell getprop sys.boot_completed
+adb -s 127.0.0.1:5555 shell getprop ro.build.version.release
+adb -s 127.0.0.1:5555 shell cmd package resolve-activity --brief org.wikipedia
 ```
 
-Дождитесь статуса `device` и значения `1`. Первый запуск может занять несколько минут. При `offline` или незавершённой загрузке APK и тесты запускать рано.
-
-### 10. Установить Wikipedia
-
-В первом терминале из корня проекта:
+Ожидаются статус `device`, значение загрузки `1`, Android `13` и Activity `org.wikipedia.main.MainActivity`. Если Android не загрузился, тесты запускать рано. Диагностика:
 
 ```bash
-curl -fL --retry 3 -A 'QA-Final-Project/1.0 (educational UI testing)' \
-  https://releases.wikimedia.org/mobile/android/wikipedia/stable/wikipedia-2.7.50538-r-2025-06-24.apk \
-  -o downloads/wikipedia.apk
-echo 'ce55d9d55057b25a44f7ec3519b5095c6af9d17a4aa1a3ad92e65699e6b0f93a  downloads/wikipedia.apk' | sha256sum -c -
+sudo docker ps -a
+sudo docker logs qa-final-android
+sudo docker exec qa-final-android ls -l /dev/binder /dev/hwbinder /dev/vndbinder
 ```
 
-Продолжайте только после `downloads/wikipedia.apk: OK`:
+## 5. Запуск Appium
+
+Откройте **второй терминал Ubuntu**, перейдите в каталог клона и запустите:
 
 ```bash
-adb -s emulator-5560 install --no-streaming -r downloads/wikipedia.apk
-adb -s emulator-5560 shell cmd package resolve-activity --brief org.wikipedia
+cd /путь/к/qa-final-project
+bash scripts/ubuntu.sh appium
 ```
 
-Ожидается `Success` и Activity `org.wikipedia.main.MainActivity`. Тесты проверены на указанном APK; совместимость с другими релизами требует отдельной проверки.
+Замените путь своим. Оставьте этот терминал открытым: Appium должен продолжать работать во время мобильных тестов.
 
-### 11. Установить и запустить Appium в Ubuntu
-
-В **третьем терминале этой же Ubuntu-ВМ**:
-
-```bash
-source "$HOME/.config/qa-final/env.sh"
-npm install -g appium@2.19.0
-appium driver install uiautomator2@4.2.9
-appium driver doctor uiautomator2
-appium --address 127.0.0.1 --port 4723
-```
-
-Установку сервера и драйвера выполняйте один раз, при повторном запуске достаточно последней команды после загрузки файла окружения. Если драйвер установлен, проверьте версию командой `appium driver list --installed`. Устраните ошибки отсутствующих обязательных зависимостей, показанные doctor.
-
-Оставьте третий терминал открытым. В первом:
+В первом терминале:
 
 ```bash
 curl -f http://127.0.0.1:4723/status
 ```
 
-В ответе должно быть `"ready":true`. Здесь `127.0.0.1` — адрес Ubuntu-ВМ: сервер Appium и ADB работают в ней же.
+Ожидается `"ready":true`. Appium и ADB здесь находятся в Ubuntu; подключения к серверу Appium на Windows не используются.
 
-### 12. Выполнить мобильные тесты
+## 6. Веб-тестирование
 
-В первом терминале из корня проекта:
+В первом терминале:
 
 ```bash
-source "$HOME/.config/qa-final/env.sh"
-mvn test -Pmobile -Dmobile.udid=emulator-5560
+bash scripts/ubuntu.sh web
 ```
 
-Для успешного полного мобильного набора ожидается `Tests run: 4, Failures: 0, Errors: 0, Skipped: 0` и `BUILD SUCCESS`. Этот вывод является ожидаемым результатом инструкции; новый фактический прогон в Ubuntu нужно подтвердить собственным отчётом.
+Ожидается **6 успешных запусков**, без ошибок и пропусков. Chrome работает headless, графический рабочий стол не требуется. Скрипт явно передаёт путь к установленному ChromeDriver.
 
-Тесты самостоятельно открывают Wikipedia, проходят onboarding и используют английский язык. Состояние приложения очищается между сессиями, поэтому используйте выделенный учебный AVD.
+Покрытие: каталог и цены; категории Travel и Poetry; карточка книги; возврат по breadcrumb; следующая страница каталога. Это пять сценариев и шесть запусков с учётом DataProvider.
 
-### 13. Выполнить общий прогон
+## 7. Мобильное тестирование Wikipedia
 
-При запущенных Android и Appium:
+При работающих Android и Appium:
 
 ```bash
-mvn clean test -Pall -Dmobile.udid=emulator-5560 \
+bash scripts/ubuntu.sh mobile
+```
+
+Ожидается **4 успешных запуска**, без ошибок и пропусков. Тесты проверяют главный экран, поиск Appium и Selenium и открытие статьи Appium с проверкой заголовка. Это три сценария и четыре запуска с DataProvider.
+
+Wikipedia запускается автоматически; onboarding обрабатывается Screen Object. Тесты используют английский язык и очищают состояние приложения между сессиями. Используйте выделенное учебное Android-устройство.
+
+## 8. Общий прогон
+
+```bash
+bash scripts/ubuntu.sh all
+```
+
+Ожидается **10 успешных запусков**: шесть веб и четыре мобильных. Скрипт проверяет код завершения Maven и XML TestNG: количество успешных проверок должно совпадать, ошибки и пропуски должны отсутствовать.
+
+Эквивалентные Maven-команды при подготовленном окружении:
+
+```bash
+source scripts/ubuntu-env.sh
+mvn clean test -Dwebdriver.chrome.driver=/usr/local/bin/chromedriver
+mvn clean test -Pmobile -Dmobile.udid=127.0.0.1:5555
+mvn clean test -Pall -Dmobile.udid=127.0.0.1:5555 \
   -Dwebdriver.chrome.driver=/usr/local/bin/chromedriver
 ```
 
-Ожидается 10 успешных запусков: шесть веб и четыре мобильных. Пропуски не считаются успешными тестами. Если ВМ не хватает памяти, сначала увеличьте её ресурсы; отдельные наборы запускаются командами шагов 6 и 12.
+Каждая из трёх команд — отдельный запуск, выбирайте нужный набор. Все три подряд выполнять необязательно.
 
-### 14. Просмотреть и сохранить результаты
+## 9. Просмотр и сохранение отчётов
 
 ```bash
 cat target/surefire-reports/TestSuite.txt
 ls target/evidence
+bash scripts/ubuntu.sh save
 ```
 
-В Ubuntu Desktop откройте HTML:
+Последняя команда сохраняет отчёт и скриншоты в отдельный архив `run-results/results-ДАТА-ВРЕМЯ.tar.gz`.
+
+| Путь | Содержимое |
+|---|---|
+| `target/surefire-reports/index.html` | HTML-отчёт TestNG |
+| `target/surefire-reports/testng-results.xml` | Машиночитаемые результаты |
+| `target/evidence/*.png` | Скриншоты завершённых тестов |
+| `target/evidence/*.xml` | Дерево элементов при ошибке, если удалось его сохранить |
+| `reports/` | Примеры ранее выполненных прогонов; окружение каждого указано в VALIDATION.md |
+
+В Ubuntu Desktop можно открыть `target/surefire-reports/index.html` браузером. В Ubuntu Server используйте TXT/XML или скопируйте всю папку `surefire-reports` для просмотра HTML. Не копируйте только index.html: ему нужны соседние CSS/JS-файлы. GitHub показывает исходный код HTML, поэтому для просмотра отчёт нужно скачать.
+
+## 10. Остановка и очистка
+
+Дождитесь завершения Maven. Во втором терминале остановите Appium сочетанием **Ctrl+C**. В первом:
 
 ```bash
-xdg-open target/surefire-reports/index.html
+bash scripts/ubuntu.sh stop
+bash scripts/ubuntu.sh clean
 ```
 
-В Ubuntu Server без графического интерфейса используйте TXT/XML либо скопируйте папку отчёта для просмотра на компьютере. HTML-отчёту нужны соседние CSS/JS-файлы — копируйте папку целиком.
+Android-контейнер останавливается, папка `target` удаляется. Исходники, примеры `reports`, сохранённые архивы `run-results`, данные Android в `.runtime`, Docker-образ и установленные инструменты остаются для повторного запуска.
 
-Перед очисткой сохраните новый прогон:
+Для нового цикла выполните `start`, запустите Appium во втором терминале и выберите `web`, `mobile` или `all`. Повторять установку всех инструментов не требуется.
 
-```bash
-mkdir -p run-results
-tar -czf "run-results/test-results-$(date +%Y%m%d-%H%M%S).tar.gz" \
-  target/surefire-reports target/evidence
-```
+## Настройки и структура
 
-После успешной проверки в Ubuntu обновите сведения об окружении и результаты в `VALIDATION.md`. Предыдущие отчёты Windows не следует переименовывать в отчёты Ubuntu.
-
-### 15. Остановить окружение и очистить сборку
-
-Дождитесь завершения Maven. В третьем терминале остановите Appium сочетанием **Ctrl+C**. В первом терминале:
-
-```bash
-adb -s emulator-5560 emu kill
-mvn clean
-```
-
-Удаляется папка `target`. Исходники, сохранённые примеры `reports`, архивы `run-results`, SDK и AVD сохраняются. При необходимости удалить скачанный APK:
-
-```bash
-rm -f -- downloads/wikipedia.apk
-```
-
-### 16. Повторить запуск
-
-Сборка и веб-тесты:
-
-```bash
-mvn clean test -Dwebdriver.chrome.driver=/usr/local/bin/chromedriver
-```
-
-Для мобильных снова запустите Android и Appium во втором и третьем терминалах по шагам 9 и 11, затем выполните шаг 12. Повторно устанавливать SDK, Node.js, APK и Appium не требуется, пока они не удалены.
-
-## Структура и настройки
+Параметры находятся в `src/test/resources/config.properties` и переопределяются через `-Dимя=значение`. Для контейнерного Android скрипт явно задаёт `mobile.udid=127.0.0.1:5555`; для другого подготовленного устройства можно задать переменную `ANDROID_UDID` перед вызовом скрипта.
 
 ```text
-pom.xml                           Maven и зависимости
-src/test/java/qa/support/          конфигурация, драйверы, скриншоты
-src/test/java/qa/web/pages/        Page Object веб-страниц
-src/test/java/qa/web/tests/        веб-проверки
-src/test/java/qa/mobile/pages/     Screen Object Wikipedia
-src/test/java/qa/mobile/tests/     мобильные проверки
-src/test/resources/               config.properties и наборы TestNG
-reports/                          сохранённые примеры отчётов
-VALIDATION.md                     фактическое окружение и результаты
+pom.xml                         зависимости и профили Maven
+scripts/setup-ubuntu.sh          подготовка Ubuntu и загрузка APK
+scripts/ubuntu-env.sh            окружение JDK, SDK, Node.js и Appium
+scripts/ubuntu.sh                сборка, запуск, тесты, отчёты, очистка
+src/test/java/qa/support/        конфигурация, драйверы, диагностика
+src/test/java/qa/web/            Page Object и веб-тесты
+src/test/java/qa/mobile/         Screen Object и мобильные тесты
+src/test/resources/             config.properties и XML-наборы TestNG
+reports/                        сохранённые отчёты
+VALIDATION.md                   фактические результаты и версии
 ```
 
-Параметры из `src/test/resources/config.properties` переопределяются через `-Dимя=значение`. Основные: `web.baseUrl`, `web.headless`, `web.timeout`, `web.chromeBinary`, `mobile.serverUrl`, `mobile.udid`, `mobile.appPackage`, `mobile.appActivity`, `mobile.timeout`. Путь к ChromeDriver передаётся системным свойством `webdriver.chrome.driver`.
+`downloads`, `.runtime`, `run-results`, `target` и APK исключены из Git. Приватные SSH-ключи и диски ВМ в репозиторий не входят.
 
-## Диагностика
+## Если возникла ошибка
 
-| Проблема | Действие |
+| Симптом | Действие |
 |---|---|
-| В Ubuntu нет `vmx`/`svm` и `/dev/kvm` | Исправить nested virtualization на хосте; полный запуск Android пока недоступен |
-| `/dev/kvm` есть, но permission denied | Проверить группу kvm и войти заново после добавления пользователя |
-| `sdkmanager` не найден | Загрузить env.sh; проверить каталог cmdline-tools/latest/bin |
-| ChromeDriver не найден или несовместим | Повторить шаг 4 после обновления Chrome |
-| Appium недоступен | Проверить третий терминал и `/status` внутри Ubuntu |
-| Android offline | Дождаться загрузки и `sys.boot_completed=1` |
-| Тесты не находят элементы Wikipedia | Проверить версию APK, язык и XML/PNG в target/evidence |
-| Maven использует Java ниже 17 | Проверить JAVA_HOME и вывод mvn -version |
-| В отчёте есть skipped | Найти ошибку подготовки; исправить и повторить прогон |
+| Binder отсутствует | Проверить установку linux-modules-extra для текущего uname -r и вывод modprobe |
+| Образ Android не загрузился | Проверить интернет, свободный диск и ошибки docker pull |
+| Android offline | Дождаться загрузки, проверить docker logs и adb connect 127.0.0.1:5555 |
+| Порт 5555 занят | Найти существующий стенд; не запускать два Android-контейнера на одном порту |
+| Appium недоступен | Проверить второй терминал и ответ /status |
+| Wikipedia не установлена | Повторить start и проверить завершение adb install |
+| ChromeDriver несовместим | Повторить подготовку драйвера после обновления Chrome |
+| Тест не находит элемент | Проверить версию APK, язык, скриншот и XML в target/evidence |
+| Есть skipped | Исправить ошибку подготовки и повторить прогон; пропуски не считаются успехом |
 
-Веб-набор содержит пять сценариев, мобильный — три; DataProvider даёт шесть и четыре запуска соответственно. Для сдачи нужны исходники, инструкции и достоверные результаты фактически проверенного окружения.
+Если в VirtualBox на Windows с активным гипервизором Ubuntu периодически зависает, а `dmesg` показывает `soft lockup`, проверьте источник времени:
+
+```bash
+cat /sys/devices/system/clocksource/clocksource0/current_clocksource
+cat /sys/devices/system/clocksource/clocksource0/available_clocksource
+```
+
+В проверенной ВМ использован `kvm-clock`: это предоставляемый VirtualBox источник времени, его название не означает необходимость вложенного KVM. Если он присутствует в списке доступных, переключение до следующей перезагрузки выполняется внутри Ubuntu:
+
+```bash
+echo kvm-clock | sudo tee /sys/devices/system/clocksource/clocksource0/current_clocksource
+```
+
+Для сохранения выбора при загрузке этой ВМ:
+
+```bash
+printf '%s\n' 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT clocksource=kvm-clock"' \
+  | sudo tee /etc/default/grub.d/99-qa-clocksource.cfg
+sudo update-grub
+```
+
+Эта настройка относится к гостевой Ubuntu. Изменять параметры безопасности Windows для запуска контейнерного стенда не требуется.
+
+Для сдачи используется ссылка на репозиторий с исходниками, данной инструкцией и достоверными отчётами. Подробности фактически выполненной проверки — в [VALIDATION.md](VALIDATION.md).

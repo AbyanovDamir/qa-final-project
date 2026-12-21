@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+  <meta charset='utf-8'>
+  <title>TestNG reports</title>
+
+    <link type="text/css" href="testng-reports1.css" rel="stylesheet" id="ultra" />
+    <link type="text/css" href="testng-reports.css" rel="stylesheet" id="retro" disabled="false"/>
+    <script type="text/javascript" src="jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="testng-reports.js"></script>
+    <script type="text/javascript" src="https://www.google.com/jsapi"></script>
+    <script type='text/javascript'>
+      google.load('visualization', '1', {packages:['table']});
+      google.setOnLoadCallback(drawTable);
+      var suiteTableInitFunctions = new Array();
+      var suiteTableData = new Array();
+    </script>
+    <!--
+      <script type="text/javascript" src="jquery-ui/js/jquery-ui-1.8.16.custom.min.js"></script>
+     -->
+  </head>
+
+  <body>    <div class="top-banner-root">
+      <span class="top-banner-title-font">Test results</span>
+      <button id="button" class="button">Switch Retro Theme</button> <!-- button -->
+      <br/>
+      <span class="top-banner-font-1">1 suite</span>
+    </div> <!-- top-banner-root -->
+    <div class="navigator-root">
+      <div class="navigator-suite-header">
+        <span>All suites</span>
+        <a href="#" title="Collapse/expand all the suites" class="collapse-all-link">
+          <img src="collapseall.gif" class="collapse-all-icon">
+          </img> <!-- collapse-all-icon -->
+        </a> <!-- collapse-all-link -->
+      </div> <!-- navigator-suite-header -->
+      <div class="suite">
+        <div class="rounded-window">
+          <div class="suite-header light-rounded-window-top">
+            <a href="#" panel-name="suite-QA_Final_Project" class="navigator-link">
+              <span class="suite-name border-passed">QA Final Project</span>
+            </a> <!-- navigator-link -->
+          </div> <!-- suite-header light-rounded-window-top -->
+          <div class="navigator-suite-content">
+            <div class="suite-section-title">
+              <span>Info</span>
+            </div> <!-- suite-section-title -->
+            <div class="suite-section-content">
+              <ul>
+                <li>
+                  <a href="#" panel-name="test-xml-QA_Final_Project" class="navigator-link ">
+                    <span>testng-all.xml</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="testlist-QA_Final_Project" class="navigator-link ">
+                    <span class="test-stats">2 tests</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="group-QA_Final_Project" class="navigator-link ">
+                    <span>0 groups</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="times-QA_Final_Project" class="navigator-link ">
+                    <span>Times</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="reporter-QA_Final_Project" class="navigator-link ">
+                    <span>Reporter output</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="ignored-methods-QA_Final_Project" class="navigator-link ">
+                    <span>Ignored methods</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="chronological-QA_Final_Project" class="navigator-link ">
+                    <span>Chronological view</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+              </ul>
+            </div> <!-- suite-section-content -->
+            <div class="result-section">
+              <div class="suite-section-title">
+                <span>Results</span>
+              </div> <!-- suite-section-title -->
+              <div class="suite-section-content">
+                <ul>
+                  <li>
+                    <span class="method-stats">10 methods,   10 passed</span>
+                  </li>
+                  <li>
+                    <span class="method-list-title passed">Passed methods</span>
+                    <span class="show-or-hide-methods passed">
+                      <a href="#" panel-name="suite-QA_Final_Project" class="hide-methods passed suite-QA_Final_Project"> (hide)</a> <!-- hide-methods passed suite-QA_Final_Project -->
+                      <a href="#" panel-name="suite-QA_Final_Project" class="show-methods passed suite-QA_Final_Project"> (show)</a> <!-- show-methods passed suite-QA_Final_Project -->
+                    </span>
+                    <div class="method-list-content passed suite-QA_Final_Project">
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-QA_Final_Project" title="qa.web.tests.CatalogTest" class="method navigator-link" hash-for-method="bookDetailsMatchSelectedBook">bookDetailsMatchSelectedBook</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-QA_Final_Project" title="qa.web.tests.CatalogTest" class="method navigator-link" hash-for-method="breadcrumbReturnsToCategory">breadcrumbReturnsToCategory</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-QA_Final_Project" title="qa.web.tests.CatalogTest" class="method navigator-link" hash-for-method="catalogDisplaysBooksAndPrices">catalogDisplaysBooksAndPrices</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-QA_Final_Project" title="qa.web.tests.CatalogTest" class="method navigator-link" hash-for-method="categoryNavigationFiltersBooks(Poetry, 23, 19)">categoryNavigationFiltersBooks(Poetry, 23, 19)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-QA_Final_Project" title="qa.web.tests.CatalogTest" class="method navigator-link" hash-for-method="categoryNavigationFiltersBooks(Travel, 2, 11)">categoryNavigationFiltersBooks(Travel, 2, 11)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-QA_Final_Project" title="qa.mobile.tests.WikipediaTest" class="method navigator-link" hash-for-method="mainScreenDisplaysSearch">mainScreenDisplaysSearch</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-QA_Final_Project" title="qa.web.tests.CatalogTest" class="method navigator-link" hash-for-method="paginationLoadsNextBooks">paginationLoadsNextBooks</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-QA_Final_Project" title="qa.mobile.tests.WikipediaTest" class="method navigator-link" hash-for-method="searchReturnsMatchingArticle(Selenium, Selenium)">searchReturnsMatchingArticle(Selenium, Selenium)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-QA_Final_Project" title="qa.mobile.tests.WikipediaTest" class="method navigator-link" hash-for-method="searchReturnsMatchingArticle(Appium, Appium)">searchReturnsMatchingArticle(Appium, Appium)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-QA_Final_Project" title="qa.mobile.tests.WikipediaTest" class="method navigator-link" hash-for-method="selectedArticleHasCorrectHeading">selectedArticleHasCorrectHeading</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                    </div> <!-- method-list-content passed suite-QA_Final_Project -->
+                  </li>
+                </ul>
+              </div> <!-- suite-section-content -->
+            </div> <!-- result-section -->
+          </div> <!-- navigator-suite-content -->
+        </div> <!-- rounded-window -->
+      </div> <!-- suite -->
+    </div> <!-- navigator-root -->
+    <div class="wrapper">
+      <div class="main-panel-root">
+        <div panel-name="suite-QA_Final_Project" class="panel QA_Final_Project">
+          <div class="suite-QA_Final_Project-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">qa.mobile.tests.WikipediaTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="mainScreenDisplaysSearch">
+                  </a> <!-- mainScreenDisplaysSearch -->
+                  <span class="method-name">mainScreenDisplaysSearch</span>
+                  <em>
+(Главный экран Wikipedia показывает доступную строку поиска)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="searchReturnsMatchingArticle(Selenium, Selenium)">
+                  </a> <!-- searchReturnsMatchingArticle(Selenium, Selenium) -->
+                  <span class="method-name">searchReturnsMatchingArticle</span>
+                  <span class="parameters">(Selenium,Selenium)</span>
+                  <em>
+(Поиск возвращает статью с ожидаемым названием)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="searchReturnsMatchingArticle(Appium, Appium)">
+                  </a> <!-- searchReturnsMatchingArticle(Appium, Appium) -->
+                  <span class="method-name">searchReturnsMatchingArticle</span>
+                  <span class="parameters">(Appium,Appium)</span>
+                  <em>
+(Поиск возвращает статью с ожидаемым названием)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="selectedArticleHasCorrectHeading">
+                  </a> <!-- selectedArticleHasCorrectHeading -->
+                  <span class="method-name">selectedArticleHasCorrectHeading</span>
+                  <em>
+(Открытие результата показывает заголовок и содержимое статьи)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-QA_Final_Project-class-passed -->
+          <div class="suite-QA_Final_Project-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">qa.web.tests.CatalogTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="bookDetailsMatchSelectedBook">
+                  </a> <!-- bookDetailsMatchSelectedBook -->
+                  <span class="method-name">bookDetailsMatchSelectedBook</span>
+                  <em>
+(Открытие карточки сохраняет выбранное название)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="breadcrumbReturnsToCategory">
+                  </a> <!-- breadcrumbReturnsToCategory -->
+                  <span class="method-name">breadcrumbReturnsToCategory</span>
+                  <em>
+(Навигационная цепочка возвращает в категорию)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="catalogDisplaysBooksAndPrices">
+                  </a> <!-- catalogDisplaysBooksAndPrices -->
+                  <span class="method-name">catalogDisplaysBooksAndPrices</span>
+                  <em>
+(Каталог содержит 20 карточек и корректные цены)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="categoryNavigationFiltersBooks(Poetry, 23, 19)">
+                  </a> <!-- categoryNavigationFiltersBooks(Poetry, 23, 19) -->
+                  <span class="method-name">categoryNavigationFiltersBooks</span>
+                  <span class="parameters">(Poetry,23,19)</span>
+                  <em>
+(Фильтрация каталога по категории)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="categoryNavigationFiltersBooks(Travel, 2, 11)">
+                  </a> <!-- categoryNavigationFiltersBooks(Travel, 2, 11) -->
+                  <span class="method-name">categoryNavigationFiltersBooks</span>
+                  <span class="parameters">(Travel,2,11)</span>
+                  <em>
+(Фильтрация каталога по категории)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="paginationLoadsNextBooks">
+                  </a> <!-- paginationLoadsNextBooks -->
+                  <span class="method-name">paginationLoadsNextBooks</span>
+                  <em>
+(Переход на следующую страницу меняет набор книг)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-QA_Final_Project-class-passed -->
+        </div> <!-- panel QA_Final_Project -->
+        <div panel-name="test-xml-QA_Final_Project" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">/home/qa/qa-final-project/src/test/resources/testng-all.xml</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <pre>
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE suite SYSTEM &quot;https://testng.org/testng-1.0.dtd&quot;&gt;
+&lt;suite name=&quot;QA Final Project&quot; guice-stage=&quot;DEVELOPMENT&quot; verbose=&quot;0&quot;&gt;
+  &lt;test thread-count=&quot;5&quot; name=&quot;Web UI&quot; verbose=&quot;0&quot;&gt;
+    &lt;classes&gt;
+      &lt;class name=&quot;qa.web.tests.CatalogTest&quot;/&gt;
+    &lt;/classes&gt;
+  &lt;/test&gt; &lt;!-- Web UI --&gt;
+  &lt;test thread-count=&quot;5&quot; name=&quot;Mobile UI&quot; verbose=&quot;0&quot;&gt;
+    &lt;classes&gt;
+      &lt;class name=&quot;qa.mobile.tests.WikipediaTest&quot;/&gt;
+    &lt;/classes&gt;
+  &lt;/test&gt; &lt;!-- Mobile UI --&gt;
+&lt;/suite&gt; &lt;!-- QA Final Project --&gt;
+            </pre>
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="testlist-QA_Final_Project" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Tests for QA Final Project</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <ul>
+              <li>
+                <span class="test-name">Web UI (1 class)</span>
+              </li>
+              <li>
+                <span class="test-name">Mobile UI (1 class)</span>
+              </li>
+            </ul>
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="group-QA_Final_Project" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Groups for QA Final Project</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="times-QA_Final_Project" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Times for QA Final Project</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <div class="times-div">
+              <script type="text/javascript">
+suiteTableInitFunctions.push('tableData_QA_Final_Project');
+function tableData_QA_Final_Project() {
+var data = new google.visualization.DataTable();
+data.addColumn('number', 'Number');
+data.addColumn('string', 'Method');
+data.addColumn('string', 'Class');
+data.addColumn('number', 'Time (ms)');
+data.addRows(10);
+data.setCell(0, 0, 0)
+data.setCell(0, 1, 'selectedArticleHasCorrectHeading')
+data.setCell(0, 2, 'qa.mobile.tests.WikipediaTest')
+data.setCell(0, 3, 12577);
+data.setCell(1, 0, 1)
+data.setCell(1, 1, 'searchReturnsMatchingArticle')
+data.setCell(1, 2, 'qa.mobile.tests.WikipediaTest')
+data.setCell(1, 3, 6396);
+data.setCell(2, 0, 2)
+data.setCell(2, 1, 'searchReturnsMatchingArticle')
+data.setCell(2, 2, 'qa.mobile.tests.WikipediaTest')
+data.setCell(2, 3, 6225);
+data.setCell(3, 0, 3)
+data.setCell(3, 1, 'breadcrumbReturnsToCategory')
+data.setCell(3, 2, 'qa.web.tests.CatalogTest')
+data.setCell(3, 3, 5119);
+data.setCell(4, 0, 4)
+data.setCell(4, 1, 'paginationLoadsNextBooks')
+data.setCell(4, 2, 'qa.web.tests.CatalogTest')
+data.setCell(4, 3, 4826);
+data.setCell(5, 0, 5)
+data.setCell(5, 1, 'bookDetailsMatchSelectedBook')
+data.setCell(5, 2, 'qa.web.tests.CatalogTest')
+data.setCell(5, 3, 3934);
+data.setCell(6, 0, 6)
+data.setCell(6, 1, 'categoryNavigationFiltersBooks')
+data.setCell(6, 2, 'qa.web.tests.CatalogTest')
+data.setCell(6, 3, 3214);
+data.setCell(7, 0, 7)
+data.setCell(7, 1, 'categoryNavigationFiltersBooks')
+data.setCell(7, 2, 'qa.web.tests.CatalogTest')
+data.setCell(7, 3, 3040);
+data.setCell(8, 0, 8)
+data.setCell(8, 1, 'catalogDisplaysBooksAndPrices')
+data.setCell(8, 2, 'qa.web.tests.CatalogTest')
+data.setCell(8, 3, 2364);
+data.setCell(9, 0, 9)
+data.setCell(9, 1, 'mainScreenDisplaysSearch')
+data.setCell(9, 2, 'qa.mobile.tests.WikipediaTest')
+data.setCell(9, 3, 315);
+window.suiteTableData['QA_Final_Project']= { tableData: data, tableDiv: 'times-div-QA_Final_Project'}
+return data;
+}
+              </script>
+              <span class="suite-total-time">Total running time: 48 seconds</span>
+              <div id="times-div-QA_Final_Project">
+              </div> <!-- times-div-QA_Final_Project -->
+            </div> <!-- times-div -->
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="reporter-QA_Final_Project" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Reporter output for QA Final Project</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="ignored-methods-QA_Final_Project" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">0 ignored methods</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="chronological-QA_Final_Project" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Methods in chronological order</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <div class="chronological-class">
+              <div class="chronological-class-name">qa.web.tests.CatalogTest</div> <!-- chronological-class-name -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">0 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">bookDetailsMatchSelectedBook</span>
+                <span class="method-start">6301 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">captureAndQuit([TestResult name=bookDetailsMatchSelectedBook status=SUCCESS method=CatalogTest.bookDetailsMatchSele...)</span>
+                <span class="method-start">10247 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">10979 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">breadcrumbReturnsToCategory</span>
+                <span class="method-start">12790 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">captureAndQuit([TestResult name=breadcrumbReturnsToCategory status=SUCCESS method=CatalogTest.breadcrumbReturnsToCa...)</span>
+                <span class="method-start">17911 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">18256 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">catalogDisplaysBooksAndPrices</span>
+                <span class="method-start">19736 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">captureAndQuit([TestResult name=catalogDisplaysBooksAndPrices status=SUCCESS method=CatalogTest.catalogDisplaysBook...)</span>
+                <span class="method-start">22103 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">22383 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">categoryNavigationFiltersBooks(Travel, 2, 11)</span>
+                <span class="method-start">23847 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">captureAndQuit([TestResult name=categoryNavigationFiltersBooks status=SUCCESS method=CatalogTest.categoryNavigation...)</span>
+                <span class="method-start">26889 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">27294 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">categoryNavigationFiltersBooks(Poetry, 23, 19)</span>
+                <span class="method-start">28856 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">captureAndQuit([TestResult name=categoryNavigationFiltersBooks status=SUCCESS method=CatalogTest.categoryNavigation...)</span>
+                <span class="method-start">32072 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">32380 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">paginationLoadsNextBooks</span>
+                <span class="method-start">33664 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">captureAndQuit([TestResult name=paginationLoadsNextBooks status=SUCCESS method=CatalogTest.paginationLoadsNextBooks...)</span>
+                <span class="method-start">38492 ms</span>
+              </div> <!-- configuration-method after -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">qa.mobile.tests.WikipediaTest</div> <!-- chronological-class-name -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">44071 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">mainScreenDisplaysSearch</span>
+                <span class="method-start">61156 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">captureAndQuit([TestResult name=mainScreenDisplaysSearch status=SUCCESS method=WikipediaTest.mainScreenDisplaysSear...)</span>
+                <span class="method-start">61475 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">63103 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">searchReturnsMatchingArticle(Appium, Appium)</span>
+                <span class="method-start">74444 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">captureAndQuit([TestResult name=searchReturnsMatchingArticle status=SUCCESS method=WikipediaTest.searchReturnsMatch...)</span>
+                <span class="method-start">80671 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">81985 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">searchReturnsMatchingArticle(Selenium, Selenium)</span>
+                <span class="method-start">94190 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">captureAndQuit([TestResult name=searchReturnsMatchingArticle status=SUCCESS method=WikipediaTest.searchReturnsMatch...)</span>
+                <span class="method-start">100590 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">101909 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">selectedArticleHasCorrectHeading</span>
+                <span class="method-start">112467 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">captureAndQuit([TestResult name=selectedArticleHasCorrectHeading status=SUCCESS method=WikipediaTest.selectedArticl...)</span>
+                <span class="method-start">125047 ms</span>
+              </div> <!-- configuration-method after -->
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+      </div> <!-- main-panel-root -->
+    </div> <!-- wrapper -->
+  </body>
+<script type="text/javascript" src="testng-reports2.js"></script>
+</html>
